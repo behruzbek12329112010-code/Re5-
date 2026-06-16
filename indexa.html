@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sertifikat 1:1 Yakuniy Versiya</title>
+    <style>
+        /* Umumiy fon va sahifani markazlashtirish */
+        body {
+            margin: 0;
+            padding: 40px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #cbd5e1;
+            font-family: 'Times New Roman', Times, serif;
+            color: #000000;
+        }
+
+        /* A4 format o'lchami va milliy fon teksturasi */
+        .certificate-card {
+            width: 794px;
+            height: 1123px;
+            padding: 24px;
+            box-sizing: border-box;
+            background-color: #f6ebd3;
+            background-image: radial-gradient(rgba(197, 168, 128, 0.15) 1px, transparent 0),
+                              radial-gradient(rgba(197, 168, 128, 0.15) 1px, transparent 0);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            position: relative;
+        }
+
+        .outer-thin-line {
+            border: 1px solid #c5a880;
+            height: 100%;
+            padding: 4px;
+            box-sizing: border-box;
+        }
+
+        .main-gold-border {
+            border: 12px solid #c5a880;
+            outline: 1px solid #c5a880;
+            height: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .inner-frame {
+            border: 1px solid #c5a880;
+            height: 100%;
+            padding: 40px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* Burchak naqshlari */
+        .corner-pattern {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+        }
+        .top-left { top: 0; left: 0; border-top: 4px solid #c5a880; border-left: 4px solid #c5a880; }
+        .top-right { top: 0; right: 0; border-top: 4px solid #c5a880; border-right: 4px solid #c5a880; }
+        .bottom-left { bottom: 0; left: 0; border-bottom: 4px solid #c5a880; border-left: 4px solid #c5a880; }
+        .bottom-right { bottom: 0; right: 0; border-bottom: 4px solid #c5a880; border-right: 4px solid #c5a880; }
+
+        /* Sarlavhalar */
+        .header-section {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .gerb-img {
+            width: 95px;
+            height: auto;
+            margin-bottom: 12px;
+        }
+
+        .ministry-text {
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            line-height: 1.4;
+            letter-spacing: 0.5px;
+            margin: 0 auto 15px auto;
+            max-width: 90%;
+        }
+
+        .center-divider {
+            border-top: 3px solid #000000;
+            width: 100%;
+            margin-bottom: 25px;
+        }
+
+        .cert-main-title {
+            font-size: 17px;
+            font-weight: bold;
+            text-transform: uppercase;
+            line-height: 1.4;
+            letter-spacing: 0.8px;
+            margin-bottom: 40px;
+        }
+
+        /* Ma'lumotlar bloki va toza 3x4 rasm joyi */
+        .data-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .personal-info-table {
+            width: 72%;
+            border-collapse: collapse;
+        }
+
+        .personal-info-table td {
+            padding: 9px 0;
+            font-size: 15px;
+            vertical-align: bottom;
+        }
+
+        .personal-info-table td.field-name {
+            width: 40%;
+            color: #000000;
+        }
+
+        .personal-info-table td.field-value {
+            width: 60%;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 1px solid #000000;
+            padding-left: 5px;
+        }
+
+        .photo-holder-3x4 {
+            width: 132px;  
+            height: 176px;
+            border: 1px solid #c5a880;
+            background-color: rgba(255, 255, 255, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .photo-holder-3x4 img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-text {
+            font-size: 13px;
+            color: #555555;
+        }
+
+        /* Natijalar jadvali */
+        .exam-results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .exam-results-table td {
+            padding: 10px 0;
+            font-size: 15px;
+        }
+
+        .exam-results-table td.field-name {
+            width: 50%;
+        }
+
+        .exam-results-table td.field-value {
+            font-weight: bold;
+            border-bottom: 1px solid #000000;
+        }
+
+        .inner-scores {
+            margin-left: 40px;
+            margin-top: 8px;
+            margin-bottom: 30px;
+            width: 80%;
+        }
+
+        .inner-scores-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            font-size: 14px;
+        }
+
+        .inner-scores-row .score-val {
+            font-weight: bold;
+            border-bottom: 1px solid #000000;
+            width: 80px;
+            text-align: right;
+        }
+
+        .bottom-dashed-line {
+            border-top: 1px dashed #c5a880;
+            margin: 60px 0 20px 0;
+            width: 100%;
+        }
+
+        /* 🔴 YANGILANGAN PASTKI QISM (Aynan rasmdagidek) */
+        .dates-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 25px;
+            padding: 0 5px;
+        }
+
+        .signature-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px; /* Yonlardan bir oz ichkariga surish */
+            position: relative;
+        }
+
+        .sign-left {
+            font-weight: bold;
+            font-size: 15px;
+            width: 120px;
+            text-align: left;
+        }
+
+        /* QR Kod aynan markazda turishi uchun */
+        .sign-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .qr-box {
+            width: 95px;
+            height: 95px;
+            border: 1px solid #000000;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .sign-right {
+            font-weight: bold;
+            font-size: 15px;
+            width: 120px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+<div class="certificate-card">
+    <div class="outer-thin-line">
+        <div class="main-gold-border">
+            <div class="inner-frame">
+                
+                <div class="corner-pattern top-left"></div>
+                <div class="corner-pattern top-right"></div>
+                <div class="corner-pattern bottom-left"></div>
+                <div class="corner-pattern bottom-right"></div>
+
+                <div class="header-section">
+                    <img class="gerb-img" src="./Gemini_Generated_Image_5ekmhi5ekmhi5ekm.png" alt="O'zbekiston Gerbi">
+                    <div class="ministry-text">
+                        O'ZBEKISTON RESPUBLIKASI OLIY TA'LIM, FAN VA INNOVATSIYALAR VAZIRLIGI<br>
+                        HUZURIDAGI BILIM VA MALAKALARNI BAHOLASH AGENTLIGI
+                    </div>
+                </div>
+
+                <div class="center-divider"></div>
+
+                <div class="header-section">
+                    <div class="cert-main-title">
+                        UMUMTA'LIM FANINI BILISH DARAJASI<br>TO'G'RISIDA SERTIFIKAT
+                    </div>
+                </div>
+
+                <div class="data-container">
+                    <table class="personal-info-table">
+                        <tr>
+                            <td class="field-name">Sertifikat raqami:</td>
+                            <td class="field-value">UZ26 1006792</td>
+                        </tr>
+                        <tr>
+                            <td class="field-name">Talabgorning shaxsiy kodi:</td>
+                            <td class="field-value">61907105450031</td>
+                        </tr>
+                        <tr>
+                            <td class="field-name">Familiyasi:</td>
+                            <td class="field-value">KUVANDIKOV</td>
+                        </tr>
+                        <tr>
+                            <td class="field-name">Ismi:</td>
+                            <td class="field-value">BEHRUZ</td>
+                        </tr>
+                        <tr>
+                            <td class="field-name">Otasining ismi:</td>
+                            <td class="field-value">BAHODIR O'G'LI</td>
+                        </tr>
+                    </table>
+
+                   <div class="photo-holder-3x4">
+    <img src="./ozm.jpg" alt="Talabgor rasmi">
+</div>
+                </div>
+
+                <table class="exam-results-table">
+                    <tr>
+                        <td class="field-name">Umumta'lim fani:</td>
+                        <td class="field-value" style="text-transform: none;">Axborot texnologiyalari (Frontend Development)</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">Umumiy to'plagan bali:</td>
+                        <td class="field-value">48.75</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">Umumiy ballg'a nisbatan foiz ko'rsatkichi:</td>
+                        <td class="field-value">75 %</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">Sertifikat darajasi:</td>
+                        <td class="field-value">A +</td>
+                    </tr>
+                </table>
+
+                <div class="inner-scores">
+                    <div class="inner-scores-row">
+                        <span>Test sinovi natijasi:</span>
+                        <span class="score-val">41.49</span>
+                    </div>
+                    <div class="inner-scores-row">
+                        <span>Yozma ish natijasi:</span>
+                        <span class="score-val">56.0</span>
+                    </div>
+                </div>
+
+                <div class="bottom-dashed-line"></div>
+
+                <div class="dates-row">
+                    <div>Berilgan sanasi: <strong>15.06.2026</strong></div>
+                    <div>Amal qilish muddati: <strong>14.06.2029</strong></div>
+                </div>
+
+                <div class="signature-container">
+                    <div class="sign-left">Direktor</div>
+                    <div class="qr-box">
+    <img src="./qrKod.png" alt="QR Kod" style="width: 100%; height: 100%;">
+</div>
+                    <div class="sign-right">M.KARIMOV</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
