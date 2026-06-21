@@ -13,6 +13,13 @@ const user = {
 const { name, age, hobby, city } = user;
 console.log(user);
 
+//3
+const students = ["Muhamademin", "Yusuf", "Sarvar", "Isoqjon", "Ozod"];
+
+const [gold, silver, , fourth] = students;
+console.log(`Gold: ${gold} | Silver: ${silver} | 4th place: ${fourth}`);
+
+
 //4
 const metothlar = [
    {name: "behzod"},
@@ -21,7 +28,9 @@ const metothlar = [
    {city: "jizzax"}
 ]
 
-const names = metothlar.map(metothlar => metothlar.name);
+const names = metothlar.map(metothlar => metothlar.name);`
+
+`
 const available = metothlar.filter(metothlar => metothlar.inStock);
 const tablet = metothlar.find(metothlar => metothlar.name === "Tablet");
 

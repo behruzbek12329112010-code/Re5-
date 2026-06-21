@@ -9,7 +9,7 @@ console.log("square(6) ->", square(6));
 
 
 
-console.log("\n  2 Obyekt va Object Destructuring");
+console.log("\n2 Obyekt va Object Destructuring");
 const user = {
   name: "Jasur",
   age: 22,
@@ -23,10 +23,9 @@ const { name, age, city } = user;
 console.log(`${name} is ${age} ${city}.`);
 
 
-console.log("\n  3 Array Destructuring O'tkazib yuborish ");
+console.log("\n3 Array Destructuring O'tkazib yuborish ");
 const students = ["Muhamademin", "Yusuf", "Sarvar", "Isoqjon", "Ozod"];
 
-// 3-o'quvchini tashlab ketish uchun bo'sh joy qoldiramiz
 const [gold, silver, , fourth] = students;
 console.log(`Gold: ${gold} | Silver: ${silver} | 4th place: ${fourth}`);
 
@@ -39,11 +38,10 @@ const products = [
   { name: "Monitor", price: 300,  inStock: true  },
 ];
 
-// 1. Map yordamida nomlarini olish
+
 const names = products.map(product => product.name);
-// 2. Filter yordamida faqat inStock: true bo'lganlarni olish
 const available = products.filter(product => product.inStock);
-// 3. Find yordamida "Tablet"ni topish
+
 const tablet = products.find(product => product.name === "Tablet");
 
 console.log("Hamma mahsulotlar:", names);
@@ -61,24 +59,24 @@ const employee = {
   }
 };
 
-// Ichma-ich destructuring
+
 const { name: empName, address: { city: empCity, zip } } = employee;
 console.log(`${empName}  in ${empCity}, ${zip}`);
 
 
-console.log("\n  6 Destructuring va Nomlarni O'zgartirish ");
+console.log("\n6 Destructuring va Nomlarni O'zgartirish ");
 const apiResponse = {
   usr: "admin",
   pwd: "1234",
   tok: "abcnsjkandjkans"
 };
 
-// Kalit so'zlarni yangi o'zgaruvchilarga renamening qilish
+
 const { usr: username, pwd: password, tok: token } = apiResponse;
-console.log(`. ${username} , ${token}`);
+console.log(`item ${username} , ${token}`);
 
 
-console.log("\n 7 Return'siz Arrow Funksiyalar ");
+console.log("\n7 Return'siz Arrow Funksiyalar ");
 const double = (n) => n * 2;
 const fullName = (first, last) => `${first} ${last}`;
 const isAdult = (age) => age >= 18;
@@ -88,7 +86,7 @@ console.log("fullName ->", fullName("John", "Doe"));
 console.log("isAdult(20) ->", isAdult(20));
 
 
-console.log("\n  8 Parametrda Destructuring qilish ");
+console.log("\n8 Parametrda Destructuring qilish ");
 const sing = {
   name: "Gaming Mouse",
   price: 45
